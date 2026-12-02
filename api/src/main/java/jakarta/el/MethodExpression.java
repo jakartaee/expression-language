@@ -18,6 +18,8 @@
 
 package jakarta.el;
 
+import java.util.Objects;
+
 /**
  * An <code>Expression</code> that refers to a method on an object.
  *
@@ -104,13 +106,13 @@ public abstract class MethodExpression extends Expression {
      * expr-a.expr-b(...) syntax.
      *
      * @return <code>true</code> if the MethodExpression was created with parameters, <code>false</code> otherwise.
-     * 
+     *
      * @since Jakarta Expression Language 2.2
      */
     public boolean isParametersProvided() {
         return false;
     }
-    
+
     /**
      * Obtain the {@link MethodReference} for the method to which this method
      * expression resolves.
@@ -132,9 +134,8 @@ public abstract class MethodExpression extends Expression {
      * @since EL 5.0
      */
     public MethodReference getMethodReference(ELContext context) {
+        Objects.requireNonNull(context);
         // Expected to be over-ridden by implementations
-        context.notifyBeforeEvaluation(getExpressionString());
-        context.notifyAfterEvaluation(getExpressionString());
         return null;
     }
 }

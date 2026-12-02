@@ -18,6 +18,8 @@
 
 package jakarta.el;
 
+import java.util.Objects;
+
 /**
  * An <code>Expression</code> that can get or set a value.
  *
@@ -56,7 +58,7 @@ package jakarta.el;
  * @see ELResolver
  * @see Expression
  * @see ExpressionFactory
- * 
+ *
  * @since Jakarta Server Pages 2.1
  */
 public abstract class ValueExpression extends Expression {
@@ -72,9 +74,9 @@ public abstract class ValueExpression extends Expression {
      *
      * @param <T> The type of the result of the expression evaluation.
      * @param context The context of this evaluation.
-     * 
+     *
      * @return The result of the expression evaluation.
-     * 
+     *
      * @throws NullPointerException if context is <code>null</code>.
      * @throws PropertyNotFoundException if one of the property resolutions failed because a specified variable or property
      * does not exist or is not readable.
@@ -88,7 +90,7 @@ public abstract class ValueExpression extends Expression {
      *
      * @param context The context of this evaluation.
      * @param value The new value to be set.
-     * 
+     *
      * @throws NullPointerException if context is <code>null</code>.
      * @throws PropertyNotFoundException if one of the property resolutions failed because a specified variable or property
      * does not exist or is not readable.
@@ -104,9 +106,9 @@ public abstract class ValueExpression extends Expression {
      * {@link #setValue} will always fail.
      *
      * @param context The context of this evaluation.
-     * 
+     *
      * @return <code>true</code> if the expression is read-only or <code>false</code> if not.
-     * 
+     *
      * @throws NullPointerException if context is <code>null</code>.
      * @throws PropertyNotFoundException if one of the property resolutions failed because a specified variable or property
      * does not exist or is not readable.
@@ -126,9 +128,9 @@ public abstract class ValueExpression extends Expression {
      * be a superclass of the type of the actual element that is currently in the specified array element.
      *
      * @param context The context of this evaluation.
-     * 
+     *
      * @return the most general acceptable type; otherwise undefined.
-     * 
+     *
      * @throws NullPointerException if context is <code>null</code>.
      * @throws PropertyNotFoundException if one of the property resolutions failed because a specified variable or property
      * does not exist or is not readable.
@@ -149,15 +151,16 @@ public abstract class ValueExpression extends Expression {
      * Returns a {@link ValueReference} for this expression instance.
      *
      * @param context the context of this evaluation
-     * 
+     *
      * @return the <code>ValueReference</code> for this <code>ValueExpression</code>, or <code>null</code> if this
      * <code>ValueExpression</code> is not a reference to a base (null or non-null) and a property. If the base is null, and
-     * the property is a Jakarta Expression Language variable, return the <code>ValueReference</code> for the 
+     * the property is a Jakarta Expression Language variable, return the <code>ValueReference</code> for the
      * <code>ValueExpression</code> associated with this Jakarta Expression Language variable.
      *
      * @since Jakarta Expression Language 2.2
      */
     public ValueReference getValueReference(ELContext context) {
+        Objects.requireNonNull(context);
         return null;
     }
 }
