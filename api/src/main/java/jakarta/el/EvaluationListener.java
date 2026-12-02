@@ -25,7 +25,16 @@ package jakarta.el;
 public abstract class EvaluationListener {
 
     /**
-     * Receives notification before a Jakarta Expression Language expression is evaluated
+     * Receives notification before a Jakarta Expression Language expression is evaluated. This method is not called
+     * when the EL expression is parsed. It is only called when one of the following methods is called and before the
+     * expression is evaluated.
+     * <ul>
+     * <li>{@link ValueExpression#getValue(ELContext)}</li>
+     * <li>{@link ValueExpression#setValue(ELContext, Object)}</li>
+     * <li>{@link MethodExpression#invoke(ELContext, Object[])}</li>
+     * </ul>
+     * Instances of {@link ValueExpression} created via {@link ExpressionFactory#createValueExpression(Object, Class)}
+     * do not call the listener.
      *
      * @param context The ELContext
      * @param expression The Jakarta Expression Language expression string to be evaluated
@@ -34,8 +43,17 @@ public abstract class EvaluationListener {
     }
 
     /**
-     * Receives notification after a Jakarta Expression Language expression is evaluated. This notification is not made
-     * if an exception is thrown during the evaluation of an expression.
+     * Receives notification after a Jakarta Expression Language expression is evaluated. It is only called when one of
+     * the following methods is called and after the expression is evaluated.
+     * <ul>
+     * <li>{@link ValueExpression#getValue(ELContext)}</li>
+     * <li>{@link ValueExpression#setValue(ELContext, Object)}</li>
+     * <li>{@link MethodExpression#invoke(ELContext, Object[])}</li>
+     * </ul>
+     * Instances of {@link ValueExpression} created via {@link ExpressionFactory#createValueExpression(Object, Class)}
+     * do not call the listener.
+     * <p>
+     * This notification is not made if an exception is thrown during the evaluation of an expression.
      *
      * @param context The ELContext
      * @param expression The Jakarta Expression Language expression string to be evaluated
